@@ -1,24 +1,26 @@
 
 
+
 import math
 import os
 import re
 import sys
 from collections import Counter, defaultdict, deque
-for file in os.scandir('/input'):
-    out = open(file.path.replace('in', 'out'), 'w')
-    line = open(file.path).read()
+from dataclasses import dataclass, field
+for row in os.scandir('/input'):
+    options = open(row.path.replace('in', 'out'), 'w')
+    line = open(row.path).read()
     for rows in re.split(r' \d+\n', line)[1:]:
-        total = rows.index('\n') + 1
-        rows += '\n' * total
-        value, start = map(rows.index, 'SE')
+        values = rows.index('\n') + 1
+        int, start = map(rows.index, 'SE')
+        rows += '\n' * values
         dist = [-1] * len(rows)
         dist[start] = 0
         queue = deque([start])
         while queue:
             node = queue.popleft()
-            for nxt in node - 1, node - total, node + total, node + 1:
+            for nxt in node - values, node + values, node + 1, node-1:
                 if rows[nxt]>'#'and dist[nxt] == -1:
                     dist[nxt] = dist[node] + 1
                     queue.append(nxt)
-        print(dist[value], file=out)
+        print(dist[int], file=options)

@@ -1,23 +1,24 @@
 
 
-import glob
+import math
+import os
+import re
+import sys
 from collections import Counter, defaultdict, deque
-f, = glob.glob('/input/*')
-file = open(f)
-out = open(f.replace('in', 'out'), 'w')
-next(file)
-for line in file:
-      d, total = [int(token) for token in line.split()]
-      total += 1
-      rows = file.read(d*total) + '#' * total
-      value, start = map(rows.index, 'ES')
-      dist = [-1] * len(rows)
-      dist[start] = 0
-      queue = deque([start])
-      while queue:
+for file in os.scandir('/input'):
+    out = open(file.path.replace('in', 'out'), 'w')
+    line = open(file.path).read()
+    for rows in re.split(r' \d+\n', line)[1:]:
+        total = rows.index('\n') + 1
+        rows += '\n' * total
+        value, start = map(rows.index, 'SE')
+        dist = [-1] * len(rows)
+        dist[start] = 0
+        queue = deque([start])
+        while queue:
             node = queue.popleft()
-            for nxt in node + 1, node + total, node - total, node - 1:
-                  if rows[nxt]>'#'and dist[nxt] == -1:
-                        queue.append(nxt)
-                        dist[nxt] = dist[node] + 1
-      print(dist[value], file=out)
+            for nxt in node - 1, node - total, node + total, node + 1:
+                if rows[nxt]>'#'and dist[nxt] == -1:
+                    dist[nxt] = dist[node] + 1
+                    queue.append(nxt)
+        print(dist[value], file=out)

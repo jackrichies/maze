@@ -1,7 +1,7 @@
-import glob;c,=glob.glob('/input/*');a=open(c);next(a);c=open(c.replace('in','out'),'w')
-for r in a:
- d,p=map(int,r.split());p+=1;s=list(a.read(d*p)+p*'#');n,b=map(s.index,'ES');b=[(b,0)]
- for o,e in b:
-  for i in o-p,o+p,o-1,o+1:
-   if s[i]>'#':s[i]='#';b+=(i,e+1),
- print(dict(b).get(n,-1),file=c)
+import glob;o,=glob.glob('/input/*');c=open(o);next(c);o=open(o.replace('in','out'),'w')
+for n in c:
+ e,i=map(int,n.split());i+=1;d=list(c.read(e*i)+i*'#');r,s=map(d.index,'ES');s=[(s,0)]
+ for p,b in s:
+  for a in p-i,p+i,p-1,p+1:
+   if d[a]>'#':d[a]='#';s+=(a,b+1),
+ print(dict(s).get(r,-1),file=o)
